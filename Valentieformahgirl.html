@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', cursive, sans-serif;
+            background: linear-gradient(135deg, #DC143C 0%, #8B0000 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Container chính */
+        .valentine-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Floating hearts bokeh background */
+        .heart-bokeh {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .bokeh-heart {
+            position: absolute;
+            opacity: 0.3;
+            animation: float 8s infinite ease-in-out;
+            filter: blur(2px);
+        }
+
+        /* Hanging decorations */
+        .hanging-decor {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 150px;
+            z-index: 2;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 10%;
+        }
+
+        .hanging-item {
+            position: relative;
+            animation: swing 3s infinite ease-in-out;
+            transform-origin: top center;
+        }
+
+        .hanging-string {
+            width: 2px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.4);
+            margin: 0 auto;
+        }
+
+        .hanging-heart {
+            width: 40px;
+            height: 40px;
+            background: #FF69B4;
+            position: relative;
+            transform: rotate(45deg);
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .hanging-heart::before,
+        .hanging-heart::after {
+            content: '';
+            width: 40px;
+            height: 40px;
+            background: #FF69B4;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .hanging-heart::before {
+            top: -20px;
+            left: 0;
+        }
+
+        .hanging-heart::after {
+            left: 20px;
+            top: 0;
+        }
+
+        /* Main content card */
+        .valentine-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 60px 80px;
+            max-width: 800px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            animation: cardEntrance 1s ease;
+        }
+
+        /* Snoopy image container - IMPROVED BACKGROUND REMOVAL */
+        .cat-container {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+            z-index: 5;
+            transform: rotate(-8deg);
+            animation: catFloat 3s ease-in-out infinite;
+        }
+
+        .snoopy-img {
+            width: 180px;
+            height: auto;
+            display: block;
+            
+            /* HIỆU ỨNG TÁCH NỀN NÂNG CAO */
+            mix-blend-mode: darken;
+            filter: 
+                contrast(1.4)           /* Tăng độ tương phản */
+                brightness(1.15)        /* Tăng độ sáng */
+                saturate(1.3)          /* Tăng độ bão hòa màu */
+                drop-shadow(3px 3px 8px rgba(0,0,0,0.3));  /* Đổ bóng */
+            
+            /* Làm nền trắng trong suốt hơn */
+            background-blend-mode: multiply;
+            
+            /* Bo góc nhẹ cho mượt mà */
+            border-radius: 10px;
+        }
+
+        /* Thêm hiệu ứng hover cho Snoopy */
+        .cat-container:hover .snoopy-img {
+            transform: scale(1.1) rotate(5deg);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            filter: 
+                contrast(1.5)
+                brightness(1.2)
+                saturate(1.4)
+                drop-shadow(5px 5px 12px rgba(255,105,180,0.6));
+        }
+
+        /* Valentine message */
+        .message {
+            margin-bottom: 30px;
+            animation: messageFloat 2s ease-in-out infinite;
+        }
+
+        .message h1 {
+            font-size: 4em;
+            color: #DC143C;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            background: linear-gradient(45deg, #FF1493, #DC143C, #FF69B4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .message p {
+            font-size: 1.5em;
+            color: #555;
+            line-height: 1.8;
+            margin: 15px 0;
+        }
+
+        .love-text {
+            font-size: 2.5em;
+            color: #FF1493;
+            font-weight: bold;
+            margin-top: 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Click Me Button - Styled as link */
+        .click-me-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 40px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, #FF1493, #FF69B4);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255,20,147,0.4);
+            transition: all 0.3s ease;
+            font-family: 'Comic Sans MS', cursive;
+            animation: buttonGlow 2s infinite;
+            text-decoration: none;
+        }
+
+        .click-me-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255,20,147,0.6);
+        }
+
+        .click-me-button:active {
+            transform: scale(0.95);
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #FFD700 0%, transparent 70%);
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+            z-index: 20;
+        }
+
+        /* ANIMATIONS */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) scale(1);
+            }
+            50% {
+                transform: translateY(-50px) translateX(20px) scale(1.1);
+            }
+        }
+
+        @keyframes swing {
+            0%, 100% {
+                transform: rotate(-5deg);
+            }
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes catFloat {
+            0%, 100% {
+                transform: rotate(-8deg) translateY(0);
+            }
+            50% {
+                transform: rotate(-8deg) translateY(-15px);
+            }
+        }
+
+        @keyframes messageFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes buttonGlow {
+            0%, 100% {
+                box-shadow: 0 5px 15px rgba(255,20,147,0.4);
+            }
+            50% {
+                box-shadow: 0 5px 25px rgba(255,20,147,0.8);
+            }
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .valentine-card {
+                padding: 40px 30px;
+                margin: 20px;
+            }
+
+            .message h1 {
+                font-size: 2.5em;
+            }
+
+            .message p {
+                font-size: 1.2em;
+            }
+
+            .love-text {
+                font-size: 2em;
+            }
+
+            .click-me-button {
+                font-size: 1.2em;
+                padding: 12px 30px;
+            }
+
+            .cat-container {
+                left: -30px;
+                bottom: 30px;
+            }
+
+            .snoopy-img {
+                width: 130px;
+            }
+
+            .hanging-decor {
+                padding: 0 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts bokeh background -->
+    <div class="heart-bokeh" id="heartBokeh"></div>
+
+    <!-- Hanging decorations -->
+    <div class="hanging-decor">
+        <div class="hanging-item" style="animation-delay: 0s;">
+            <div class="hanging-string"></div>
+            <div class="hanging-heart"></div>
+        </div>
+        <div class="hanging-item" style="animation-delay: 0.5s;">
+            <div class="hanging-string"></div>
+            <div class="hanging-heart"></div>
+        </div>
+        <div class="hanging-item" style="animation-delay: 1s;">
+            <div class="hanging-string"></div>
+            <div class="hanging-heart"></div>
+        </div>
+        <div class="hanging-item" style="animation-delay: 1.5s;">
+            <div class="hanging-string"></div>
+            <div class="hanging-heart"></div>
+        </div>
+    </div>
+
+    <!-- Main container -->
+    <div class="valentine-container">
+        <!-- Valentine card -->
+        <div class="valentine-card">
+            <!-- Snoopy image inside card -->
+            <div class="cat-container">
+                <img src="https://i.postimg.cc/YSSxkpLH/snoopy-no-background.png" alt="Snoopy with love letter" class="snoopy-img">
+            </div>
+
+            <div class="message">
+                <h1>Happy Valentine's Day</h1>
+                <p>You make my heart smile! </p>
+                <p>Sending you all my love on this special day.</p>
+                <p>You're purr-fect in every way! </p>
+                <div class="love-text">❤️ Love You Forever ❤️</div>
+                
+                <!-- Link Button thay vì iframe -->
+                <a href="https://davidthinhc-max.github.io/ASAS/formahgirl.html" target="_blank" class="click-me-button">
+                    Click Me 💕
+                </a>
+            </div>
+
+            <!-- Sparkles -->
+            <div class="sparkle" style="top: 20px; left: 50px; animation-delay: 0s;"></div>
+            <div class="sparkle" style="top: 40px; right: 80px; animation-delay: 0.5s;"></div>
+            <div class="sparkle" style="bottom: 100px; left: 100px; animation-delay: 1s;"></div>
+            <div class="sparkle" style="bottom: 60px; right: 60px; animation-delay: 1.5s;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Generate floating bokeh hearts
+        const heartBokeh = document.getElementById('heartBokeh');
+        const colors = ['#FF69B4', '#FF1493', '#FFB6C1', '#FF6B9D', '#FFC0CB'];
+        
+        for (let i = 0; i < 30; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'bokeh-heart';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 100 + '%';
+            heart.style.width = (Math.random() * 40 + 20) + 'px';
+            heart.style.height = (Math.random() * 40 + 20) + 'px';
+            heart.style.animationDelay = Math.random() * 8 + 's';
+            heart.style.animationDuration = (Math.random() * 10 + 8) + 's';
+            heart.textContent = '❤️';
+            heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+            
+            heartBokeh.appendChild(heart);
+        }
+
+        // Add click interaction to Snoopy
+        const cat = document.querySelector('.cat-container');
+        cat.addEventListener('click', () => {
+            // Create flying hearts on click
+            for (let i = 0; i < 5; i++) {
+                const flyingHeart = document.createElement('div');
+                flyingHeart.textContent = '💕';
+                flyingHeart.style.position = 'absolute';
+                flyingHeart.style.fontSize = '30px';
+                flyingHeart.style.left = cat.offsetLeft + 100 + 'px';
+                flyingHeart.style.top = cat.offsetTop + 50 + 'px';
+                flyingHeart.style.animation = `flyUp ${Math.random() * 2 + 2}s ease-out forwards`;
+                flyingHeart.style.animationDelay = (i * 0.1) + 's';
+                flyingHeart.style.zIndex = '999';
+                document.body.appendChild(flyingHeart);
+                
+                setTimeout(() => flyingHeart.remove(), 3000);
+            }
+        });
+
+        // Flying hearts animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes flyUp {
+                0% {
+                    transform: translateY(0) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-200px) scale(0.5) translateX(${Math.random() * 100 - 50}px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
